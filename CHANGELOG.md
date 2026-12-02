@@ -15,7 +15,12 @@
   statement (module-kit 0.9.0, `appAccess`): a request to the loopback, or a
   production runtime without an external origin, learns nothing (403) instead
   of reading as the Environment's own entry. Requests through the gateway
-  count as before, on a socket or a port alike.
+  count as before, on a socket or a port alike. **For the Admin taking this
+  release:** anything on the Application host that called the App directly
+  (a script, a cron job or a health check of its own on `127.0.0.1` or the
+  socket) stops getting data and gets 403 `forbidden` for every API call;
+  `/healthz` still answers. Such a caller has to go through the gateway with
+  a person's or a sibling Module's sign-in instead.
 - Taking this release in an Organization changes nothing in its data or its
   data repository.
 

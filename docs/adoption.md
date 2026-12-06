@@ -127,8 +127,11 @@ lazurio module create personalspace/planning --stack vite-react --data --confirm
 
 It creates `<login>/planning` and `<login>/planning-data` (branch `v3`) as
 private repositories of the person's account and declares both slots in the
-Personalspace's `modules.manifest.json`; that pull request into
-`<login>/<login>_GEN3` is the person's to merge.
+task worktree's `modules.manifest.json`. Commit that file there, push the
+branch and open the pull request into `<login>/<login>_GEN3`, as the
+command's steps say; merging it is the person's. Lazurio provides the
+module's data at its start only once the slot is in the Personalspace's
+`main`.
 
 ## 4. Merge the release into the Module
 
@@ -143,7 +146,17 @@ git merge --allow-unrelated-histories --no-ff --no-commit <commit>
 Resolve so that the template's tree wins everywhere except the Organization's
 identity, and remove the scaffold's App:
 
-- `git rm -r app/v1` (the scaffold's App; `apps[]` lists only `app/v3`);
+- remove every file only the scaffold had: `lazurio module create --data`
+  writes its starter App into `app/v3` (not `app/v1`), so after the merge
+  `app/v3` holds the scaffold's starter files beside the release's, and the
+  App's check fails on them. List them and remove them:
+
+  ```bash
+  comm -23 <(git ls-tree -r --name-only HEAD | sort) \
+           <(git ls-tree -r --name-only <commit> | sort) | xargs -r git rm -q --
+  ```
+
+  `apps[]` then lists only `app/v3`;
 - `lazurio.module.json`: `id` and `company` of the Organization, the port lease
   the scaffold allocated, `apps` and `default_app` = `app/v3/package.json`;
 - `app/v3/package.json` → `lazurio.runtime`: `id` `<org-lowercase>-<slug>-v3`,

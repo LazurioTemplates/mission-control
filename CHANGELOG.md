@@ -13,6 +13,10 @@
   The slug is `planning`, because `lazurio module create` keeps
   `mission-control` for an Organization's root. Nothing changes for an
   Organization's adoption or for a copy already adopted.
+- `docs/adoption.md`: after the merge, remove every file only the scaffold
+  had. `lazurio module create --data` writes its starter App into `app/v3`,
+  not `app/v1` as the guide said, so its files stayed beside the release's
+  and the App's check failed. This held for an Organization's adoption too.
 
 ## 4.5.0 — 2026-12-02
 

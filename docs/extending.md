@@ -105,12 +105,15 @@ the App listens on the unix socket the host names
 `app/v3/src/server/serve.ts`, and in an Environment on host and port as
 before. `tests/start.test.ts` starts it both ways.
 
-Release 2027.06 moves `@lazurio/module-kit` to v0.10.0: in STAGING and DEV the
-label of Lazurio's frame lets whoever has the whole Environment see the App as
-an Application User (the view preview, cookie `lazurio-view`). `appAccess`
-then answers as for an Application User with `preview: "user"`, `dataWriter`
-still decides by the real entry, and `get_app_context` says
-`preview_supported`. Mission Control gives an Application User and an
+Release 2027.06 moves `@lazurio/module-kit` to v0.10.0, the App's side of the
+view preview. In STAGING, for whoever enters through the Environment's
+gateway with the whole Environment, the cookie `lazurio-view=user` makes
+`appAccess` answer as for an Application User with `preview: "user"`;
+`dataWriter` still decides by the real entry, and `get_app_context` says
+`preview_supported`. The switch in the label of Lazurio's frame comes with
+Lazurio/LazurioPlatform#1464. In DEV the App runs on a loopback entry
+(`local`), where the kit does not apply the cookie, so DEV has no
+Application User view. Mission Control gives an Application User and an
 Application Admin the same rights, so the view looks the same; an
 Organization that adds finer roles in its copy sees them there. Without the
 cookie, and in production, nothing changes.

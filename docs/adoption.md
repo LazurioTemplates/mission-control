@@ -63,7 +63,9 @@ Do all of this live, before showing a plan.
    still sees Mission Control: the App's title comes from the release. Look
    in the personal space's `lazurio module list personalspace --json` and on
    GitHub for `<login>/planning` and `<login>/planning-data`; the cases below
-   hold the same, with `planning` for `mission-control`.
+   hold the same, with `planning` for `mission-control`; where `planning` is
+   taken by something else, the slug agreed with the person is used for
+   `<slug>` below, everywhere the personal space names it.
    - Nothing there: go on with the slug `mission-control`.
    - The Organization already runs Mission Control (a fork of
      `LazurioTemplates/mission-control`, formerly `Lazurio/mission-control`,
@@ -93,8 +95,9 @@ Show the person, in their language and in a few lines:
   `<Org>/<slug>-data`;
 - the Teams that get access, chosen from the Organization's real list
   (`gh api orgs/<Org>/teams --jq '.[].slug'`), never guessed; in the personal
-  space none: the two repositories are `<login>/planning` and
-  `<login>/planning-data`, private to the person;
+  space none: the two repositories are `<login>/<slug>` and
+  `<login>/<slug>-data`, private to the person (`<slug>` is `planning`
+  unless step 3 agreed another);
 - the plan prefix for the Organization's plan codes (2-6 capital letters,
   for example `ACME`);
 - the start: empty, or the fictional example plans in the person's
@@ -121,11 +124,12 @@ worktree. The root's pull request is the person's to merge.
 `main`):
 
 ```bash
-lazurio module create personalspace/planning --stack vite-react --data --dry-run
-lazurio module create personalspace/planning --stack vite-react --data --confirm <plan>
+lazurio module create personalspace/<slug> --stack vite-react --data --dry-run
+lazurio module create personalspace/<slug> --stack vite-react --data --confirm <plan>
 ```
 
-It creates `<login>/planning` and `<login>/planning-data` (branch `v3`) as
+`<slug>` is `planning`, or the slug agreed in step 3. It creates
+`<login>/<slug>` and `<login>/<slug>-data` (branch `v3`) as
 private repositories of the person's account and declares both slots in the
 task worktree's `modules.manifest.json`. Commit that file there, push the
 branch and open the pull request into `<login>/<login>_GEN3`, as the
@@ -162,7 +166,7 @@ identity, and remove the scaffold's App:
 - `app/v3/package.json` → `lazurio.runtime`: `id` `<org-lowercase>-<slug>-v3`,
   `company`, `module`; **in the personal space** keep exactly what the
   scaffold wrote (`company` is the person's login, the `id` is
-  `personalspace-planning-v3`, the port lease is from the personal range),
+  `personalspace-<slug>-v3`, the port lease is from the personal range),
   so that the Module never names its place anywhere else;
 - `app/v3/config/data-repository.json`: the `remote` of `<Org>/<slug>-data`
   exactly as `db/repository-db.yaml` names it, `branch: v3`;
@@ -171,8 +175,9 @@ identity, and remove the scaffold's App:
   of their business);
 - `AGENTS.md`: keep it and add a section "This Organization's copy" (who
   reviews, where its data lives); in the personal space "This personal
-  copy": whose it is, where its data lives, and that it moves into an
-  Organization only by an explicit move the person decides;
+  copy": whose it is, where its data lives, and that moving it into an
+  Organization is planned but not built yet (root decision 0261), so nothing
+  moves and no move is promised;
 - keep `LICENSE` and `NOTICE.md`: MIT requires the notice.
 
 Commit the merge, then check that the release stays an ancestor; this is what
@@ -227,12 +232,16 @@ In a worktree of `<Org>/<slug>-data`, on a branch from `v3`:
   (Přehled Organizace) of Lazurio. The Marketplace has no access list of its
   own. Change access only on the person's instruction.
 
-**In the personal space:** `lazurio module start personalspace/planning`,
+**In the personal space:** `lazurio module start personalspace/<slug>`,
 and the same check of the main path; publishing the draft is a Publication
 into the person's own data repository, again only on their instruction.
 There is no access step: nobody but the person reaches the personal space,
-and it has no production. Sharing the plans with other people means moving
-the Module into an Organization, a step of its own the person decides.
+and it has no production. Plans shared with other people belong in an
+Organization. Moving a personal Module into an Organization is planned
+(root decision 0261, target February 2027) but not built yet: until it is,
+nothing moves from the personal space into an Organization, and the agent
+promises no move. Today the person would adopt the template in the
+Organization as well, beside their personal copy.
 
 ## Handoff
 

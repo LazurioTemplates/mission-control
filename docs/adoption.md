@@ -119,6 +119,17 @@ This creates the private Module repository with the scaffold, the private data
 repository `<slug>-data` on branch `v3`, and declares both slots in the root
 worktree. The root's pull request is the person's to merge.
 
+With the slug `mission-control`, where the Organization root declares the
+root-level slots `mission-control/` and `mission-control/db` (as the
+Organization template does), the command founds them in place: the Module
+goes to the root's `mission-control/`, not `workspace/`, its data to the
+declared `mission-control/db`, and the root's pull request sets both slots
+`active`. This needs a LazurioPlatform release with
+Lazurio/LazurioPlatform#1473 (`lazurio --version` and its release notes say
+whether it has it). An older release, or a root that does not declare the
+slot, refuses the name (`reserved_slug`): wait for that release, or agree
+another slug with the person as in step 1.
+
 **In the personal space**, from a task worktree of the Personalspace
 (`personalspace/<login>_GEN3/.worktrees/<task>`, on a branch other than
 `main`):

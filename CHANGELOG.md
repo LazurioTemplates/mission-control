@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+## 4.6.1 — 2026-12-06
+
+### For whoever runs it
+
+- The stack profile release `app-data@2027.06`: `@lazurio/module-kit` v0.10.0
+  instead of v0.9.0. This is the App's side of the view preview: in STAGING,
+  for whoever enters through the Environment's gateway with the whole
+  Environment, the cookie `lazurio-view=user` makes `appAccess` answer as for
+  an Application User, and `get_app_context` says `preview_supported`. The
+  switch in the label of Lazurio's frame ("Zobrazit jako") comes with
+  Lazurio/LazurioPlatform#1464, which is not released yet. In DEV the App runs
+  on a loopback entry (`local`), where the kit does not apply the cookie, so
+  DEV has no Application User view. Mission Control gives both application
+  roles the same rights, so the view looks the same as the Application
+  Admin's. Without the cookie, and in production, nothing changes.
+- Taking this release in an Organization or a personal space changes nothing
+  in its data or its data repository.
+
 ## 4.6.0 — 2026-12-06
 
 ### For whoever adopts it

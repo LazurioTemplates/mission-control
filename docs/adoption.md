@@ -67,6 +67,15 @@ Do all of this live, before showing a plan.
    taken by something else, the slug agreed with the person is used for
    `<slug>` below, everywhere the personal space names it.
    - Nothing there: go on with the slug `mission-control`.
+   - The root's declared slots, not founded yet: the Organization root's
+     `modules.manifest.json` declares `mission-control/` and
+     `mission-control/db`, as the Organization template does, but there is
+     no directory `mission-control/` in the root and no repository
+     `<Org>/mission-control` or `<Org>/mission-control-data`. This is no
+     collision: go on with the slug `mission-control`; step 3 founds those
+     slots. A declared slot that names another repository, slug, branch or
+     mount is refused by `lazurio module create` (`root-slot-mismatch`):
+     treat it as an unrelated Module below.
    - The Organization already runs Mission Control (a fork of
      `LazurioTemplates/mission-control`, formerly `Lazurio/mission-control`,
      3.x or an earlier release of this template):

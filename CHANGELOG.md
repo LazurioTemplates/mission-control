@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## 4.6.1 — 2026-12-06
+
+### For whoever runs it
+
+- The stack profile release `app-data@2027.06`: `@lazurio/module-kit` v0.10.0
+  instead of v0.9.0. In STAGING and DEV the label of Lazurio's frame can show
+  the App as an Application User ("Zobrazit jako"); the App answers it through
+  `appAccess`, and `get_app_context` tells the label that it can. Mission
+  Control gives both application roles the same rights, so the view looks the
+  same as the Application Admin's. Without the view, and in production,
+  nothing changes.
+- Taking this release in an Organization or a personal space changes nothing
+  in its data or its data repository.
+
 ## 4.6.0 — 2026-12-06
 
 ### For whoever adopts it

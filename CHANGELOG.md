@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 4.6.0 — 2026-12-06
+
 ### For whoever adopts it
 
 - Mission Control can be adopted into a person's personal space as well as

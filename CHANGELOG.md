@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### For whoever adopts it
+
+- `docs/adoption.md` says how an Organization founds its declared root slot:
+  `lazurio module create <Org>/mission-control --data` places the Module at
+  the root's `mission-control/` and its data at `mission-control/db`, from a
+  LazurioPlatform release with Lazurio/LazurioPlatform#1473.
+
 ## 4.6.1 — 2026-12-06
 
 ### For whoever runs it

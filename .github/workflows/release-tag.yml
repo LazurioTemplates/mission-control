@@ -1,0 +1,28 @@
+name: release-tag
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+# A release tag must be annotated: the Marketplace registry takes no other
+# kind, and a pushed release tag cannot be changed (CONTRIBUTING.md,
+# "Publishing a release"). This fails at once on a lightweight one.
+jobs:
+  annotated:
+    name: the release tag is annotated
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          type="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${TAG}" --jq .object.type)"
+          if [ "$type" != "tag" ]; then
+            echo "::error::${TAG} is a ${type}, not an annotated tag: publish a new version with git tag -a (CONTRIBUTING.md)."
+            exit 1
+          fi
+          echo "${TAG} is an annotated tag."

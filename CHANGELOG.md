@@ -2,12 +2,32 @@
 
 ## Unreleased
 
+## 4.6.2 — 2026-12-08
+
+### For whoever runs it
+
+- The same App and the same stack profile as 4.6.1 (`app-data@2027.06`,
+  `@lazurio/module-kit` v0.10.0), released again under an annotated tag. The
+  tag `v4.6.1` is a lightweight tag, which the Marketplace registry does not
+  take, and a release tag cannot be changed, so 4.6.1 stays as it is and is
+  not listed. Take 4.6.2 instead of 4.6.1; the App's code does not change.
+- Taking this release in an Organization or a personal space changes nothing
+  in its data or its data repository.
+
 ### For whoever adopts it
 
 - `docs/adoption.md` says how an Organization founds its declared root slot:
   `lazurio module create <Org>/mission-control --data` places the Module at
   the root's `mission-control/` and its data at `mission-control/db`, from a
   LazurioPlatform release with Lazurio/LazurioPlatform#1473.
+
+### For whoever contributes
+
+- `CONTRIBUTING.md` gives the exact way to publish a release: an annotated
+  tag first (`git tag -a`), then the GitHub Release on that tag
+  (`gh release create --verify-tag`). The workflow `release-tag` fails when a
+  `v*` tag that is not annotated is pushed, so the mistake shows at once and
+  not first in the Marketplace registry.
 
 ## 4.6.1 — 2026-12-06
 

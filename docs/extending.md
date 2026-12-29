@@ -83,13 +83,18 @@ git merge --no-ff <commit>
 
 The template follows the stack profile [`app-data`](https://github.com/Lazurio/LazurioPlatform/blob/main/docs/stack-profiles.md#app-data)
 (release 2027.06, `app-data@2027.06`): exact versions of
-Bun, TypeScript, Vite, React, Biome, Zod, repository-db and module-kit
+TypeScript, Vite, React, Biome, Zod, repository-db and module-kit
 (see `app/v3/package.json`). A **stack profile release** moves those versions
 together, for example `app-data@2027.06` to `app-data@2027.07`: one template release that
-updates `packageManager`, the exact versions, `bun.lock`, the CI's Bun and, if
-the formatter changed, reformats once. Organizations take it by merging its
-tag like any other release. Between profile releases only patch versions with
+updates the exact versions, `bun.lock` and, if the formatter changed, reformats
+once. Organizations take it by merging its tag like any other release. Between profile releases only patch versions with
 a security fix change.
+
+Bun moves on its own, not with a profile release: `packageManager` in
+`app/v3/package.json` is its version, with `@types/bun` at the same one, and
+the CI reads it from there. After a move run `bun run schema:export`, because
+Bun also writes the check bundle. The data repository has no `package.json`, so
+`templates/data-repo/.github/workflows/validate.yml` names the version itself.
 
 Release 2027.04 adds the DEV frame of `@lazurio/module-kit` v0.7.0:
 `app/v3/bunfig.toml` registers `app/v3/src/dev-frame.ts` (`bunDevFramePlugin`) for

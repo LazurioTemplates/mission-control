@@ -87,7 +87,7 @@ Do all of this live, before showing a plan.
      its `<slug>-data` repository.
 4. **Compatibility.** The Organization's Environments run a LazurioPlatform
    release that knows `start_script` and `build_output` (v0.1.11 or newer);
-   Bun 1.4.4 is fetched by Lazurio when missing. **In the personal space**
+   Bun 1.5.0 is fetched by Lazurio when missing. **In the personal space**
    the Environment's LazurioPlatform must also provide a personal module's
    data at its start (Lazurio/LazurioPlatform#1442); `lazurio --version` and
    its release notes say whether it does. Without it the data repository is

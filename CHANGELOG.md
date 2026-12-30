@@ -7,10 +7,12 @@
 - Bun 1.5.0 instead of 1.4.4, which has a published advisory rated high
   (GHSA-p268-p2w7-qr8x, fixed in 1.4.5). The version stands only in
   `app/v3/package.json`; the CI reads it from there. The App does not change.
-- **The data repository** takes two files of `templates/data-repo/` with this
-  release: `.github/workflows/validate.yml` (Bun 1.5.0) and
-  `scripts/mission-control-check.js`, built again by the new Bun. The rules it
-  checks are the same.
+- **The data repository** takes three files of `templates/data-repo/` with this
+  release: the new `package.json`, which names Bun 1.5.0 and nothing else,
+  `.github/workflows/validate.yml`, which reads the version from it, and
+  `scripts/mission-control-check.js`, built again by the new Bun. Take them
+  together: the workflow fails without `package.json`. The rules it checks are
+  the same.
 
 ## 4.6.2 — 2026-12-08
 

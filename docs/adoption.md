@@ -216,8 +216,8 @@ In a worktree of `<Org>/<slug>-data`, on a branch from `v3`:
 
 - copy `templates/data-repo/` of the release: `schemas/`, `scripts/`
   (the validator and its check bundle `mission-control-check.js`),
-  `.github/`, `.gitattributes`, `.gitignore`, `README.md`, `AGENTS.md` and
-  `data/mission-control/`;
+  `.github/`, `package.json` (the Bun its CI uses), `.gitattributes`,
+  `.gitignore`, `README.md`, `AGENTS.md` and `data/mission-control/`;
 - in `repository-db.yaml` keep `data_repo` as `lazurio module create` wrote
   it and take `schema`, `layout`, `generated_manifest` and `validate` from the
   template;

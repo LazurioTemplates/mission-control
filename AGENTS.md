@@ -96,7 +96,8 @@ stay that page's buttons.
   Organization's data while testing.
 - Versions are exact (no `^` or `~`). A new version of a tool is a release
   of the stack profile (see [`docs/extending.md`](docs/extending.md)), not a
-  drive-by change.
+  drive-by change. Bun is the exception: it moves on its own, as the same
+  section says.
 - Add a `CHANGELOG.md` entry under "Unreleased".
 
 ## Releases

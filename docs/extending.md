@@ -69,9 +69,10 @@ git merge --no-ff <commit>
   `src/instance/`, its `AGENTS.md` section) stays the Organization's; the rest
   usually takes the template's side.
 - Read the release's `CHANGELOG.md` section. When `templates/data-repo/`
-  changed (the schemas, the validator or its check bundle, the workflow), the
-  data repository gets the same files (and any migration) in a pull request
-  of its own, merged right before the Module's, in one window: the App and
+  changed (the schemas, the validator or its check bundle, the workflow,
+  `package.json`), the data repository gets the same files (and any
+  migration) in a pull request of its own, merged right before the Module's,
+  in one window: the App and
   its data repository's validator must check the same rules. A release that
   renames a CI check says so; an Owner changes the required check of the
   ruleset in that window ([`data.md`](data.md), "A data repository of
@@ -93,8 +94,9 @@ a security fix change.
 Bun moves on its own, not with a profile release: `packageManager` in
 `app/v3/package.json` is its version, with `@types/bun` at the same one, and
 the CI reads it from there. After a move run `bun run schema:export`, because
-Bun also writes the check bundle. The data repository has no `package.json`, so
-`templates/data-repo/.github/workflows/validate.yml` names the version itself.
+Bun also writes the check bundle. The data repository is a repository of its
+own, so it has its own `packageManager` in `templates/data-repo/package.json`,
+which its CI reads. Move both together.
 
 Release 2027.04 adds the DEV frame of `@lazurio/module-kit` v0.7.0:
 `app/v3/bunfig.toml` registers `app/v3/src/dev-frame.ts` (`bunDevFramePlugin`) for

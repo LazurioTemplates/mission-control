@@ -13,6 +13,9 @@
   `scripts/mission-control-check.js`, built again by the new Bun. Take them
   together: the workflow fails without `package.json`. The rules it checks are
   the same.
+- The CI runs on Linux only. `.github/workflows/windows-portability.yml` is
+  gone. An Organization that wants its App checked on Windows keeps that
+  workflow as its own.
 
 ## 4.6.2 — 2026-12-08
 

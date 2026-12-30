@@ -84,8 +84,8 @@ data checkout.
   `tests/gitignore.test.ts` is the evidence: every answer it expects comes
   from Git while it runs (`git ls-files --others --exclude-standard`), in
   the reading of that Git, on fixed rules, rule files read line by line,
-  every set against every byte, and generated rule files and trees, on
-  Linux and Windows in CI and over thousands of generated cases locally
+  every set against every byte, and generated rule files and trees, in
+  CI and over thousands of generated cases locally
   with Git 2.43 and 2.56 (`MC_IGNORE_ROUNDS=<n>`). A rule file
   that is a symbolic link or cannot be read is an issue, never a pass.
 - The check decides twice and refuses when either says no: as `git add --all`
@@ -261,9 +261,8 @@ in between:
    `data/mission-control/history.lock.json` and run `bun scripts/validate.ts`.
 2. An Owner changes the Module's required check from `bun run test
    (ubuntu-latest)` to `bun run check (ubuntu-latest)` in the Organization's
-   ruleset (the Windows job is path-filtered and cannot be required), and
-   makes `validate`, the job of the new workflow, the required check of the
-   data repository's `v3` in place of the 3.x one.
+   ruleset, and makes `validate`, the job of the new workflow, the required
+   check of the data repository's `v3` in place of the 3.x one.
 3. Merge the data pull request and the Module pull request right after each
    other, then restart the Module (`lazurio module start`) and publish one
    small change to prove the path.

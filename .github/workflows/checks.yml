@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 # One Linux job runs every gate on every pull request and every push to main
-# (Module Standard, CI). Windows runs separately, see windows-portability.yml.
+# (Module Standard, CI).
 jobs:
   check:
     name: bun run check (ubuntu-latest)

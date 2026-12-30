@@ -69,9 +69,10 @@ git merge --no-ff <commit>
   `src/instance/`, its `AGENTS.md` section) stays the Organization's; the rest
   usually takes the template's side.
 - Read the release's `CHANGELOG.md` section. When `templates/data-repo/`
-  changed (the schemas, the validator or its check bundle, the workflow), the
-  data repository gets the same files (and any migration) in a pull request
-  of its own, merged right before the Module's, in one window: the App and
+  changed (the schemas, the validator or its check bundle, the workflow,
+  `package.json`), the data repository gets the same files (and any
+  migration) in a pull request of its own, merged right before the Module's,
+  in one window: the App and
   its data repository's validator must check the same rules. A release that
   renames a CI check says so; an Owner changes the required check of the
   ruleset in that window ([`data.md`](data.md), "A data repository of
@@ -83,13 +84,19 @@ git merge --no-ff <commit>
 
 The template follows the stack profile [`app-data`](https://github.com/Lazurio/LazurioPlatform/blob/main/docs/stack-profiles.md#app-data)
 (release 2027.06, `app-data@2027.06`): exact versions of
-Bun, TypeScript, Vite, React, Biome, Zod, repository-db and module-kit
+TypeScript, Vite, React, Biome, Zod, repository-db and module-kit
 (see `app/v3/package.json`). A **stack profile release** moves those versions
 together, for example `app-data@2027.06` to `app-data@2027.07`: one template release that
-updates `packageManager`, the exact versions, `bun.lock`, the CI's Bun and, if
-the formatter changed, reformats once. Organizations take it by merging its
-tag like any other release. Between profile releases only patch versions with
+updates the exact versions, `bun.lock` and, if the formatter changed, reformats
+once. Organizations take it by merging its tag like any other release. Between profile releases only patch versions with
 a security fix change.
+
+Bun moves on its own, not with a profile release: `packageManager` in
+`app/v3/package.json` is its version, with `@types/bun` at the same one, and
+the CI reads it from there. After a move run `bun run schema:export`, because
+Bun also writes the check bundle. The data repository is a repository of its
+own, so it has its own `packageManager` in `templates/data-repo/package.json`,
+which its CI reads. Move both together.
 
 Release 2027.04 adds the DEV frame of `@lazurio/module-kit` v0.7.0:
 `app/v3/bunfig.toml` registers `app/v3/src/dev-frame.ts` (`bunDevFramePlugin`) for

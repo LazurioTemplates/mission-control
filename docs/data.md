@@ -210,6 +210,8 @@ from ([`adoption.md`](adoption.md)):
 - `.github/workflows/validate.yml`, the CI job `validate` that runs the
   validator on every pull request and every push to `v3`; an Owner makes it a
   required check of `v3`;
+- `package.json`, only the version of Bun that CI job uses; it has no
+  dependencies and nothing is installed from it;
 - `.gitattributes` marking the generated files, so a review collapses them.
 
 `templates/sample-data/cs/` and `templates/sample-data/en/` hold the same
@@ -249,7 +251,8 @@ in between:
 1. Prepare two pull requests and keep both green: the Module's merge of the
    release tag, and the data repository's control plane (`scripts/` with the
    check bundle, `schemas/`, `repository-db.yaml` with `validate: [bun
-   scripts/validate.ts]`, `.github/workflows/validate.yml`, `.gitattributes`)
+   scripts/validate.ts]`, `.github/workflows/validate.yml`, `package.json`,
+   `.gitattributes`)
    with the frozen history. Freeze it in that pull request from the history
    as the 3.x validator last accepted it: first check that the branch did not
    change it (`git diff --exit-code origin/v3 -- data/mission-control

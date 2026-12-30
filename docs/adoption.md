@@ -87,7 +87,7 @@ Do all of this live, before showing a plan.
      its `<slug>-data` repository.
 4. **Compatibility.** The Organization's Environments run a LazurioPlatform
    release that knows `start_script` and `build_output` (v0.1.11 or newer);
-   Bun 1.4.4 is fetched by Lazurio when missing. **In the personal space**
+   Bun 1.5.0 is fetched by Lazurio when missing. **In the personal space**
    the Environment's LazurioPlatform must also provide a personal module's
    data at its start (Lazurio/LazurioPlatform#1442); `lazurio --version` and
    its release notes say whether it does. Without it the data repository is
@@ -216,8 +216,8 @@ In a worktree of `<Org>/<slug>-data`, on a branch from `v3`:
 
 - copy `templates/data-repo/` of the release: `schemas/`, `scripts/`
   (the validator and its check bundle `mission-control-check.js`),
-  `.github/`, `.gitattributes`, `.gitignore`, `README.md`, `AGENTS.md` and
-  `data/mission-control/`;
+  `.github/`, `package.json` (the Bun its CI uses), `.gitattributes`,
+  `.gitignore`, `README.md`, `AGENTS.md` and `data/mission-control/`;
 - in `repository-db.yaml` keep `data_repo` as `lazurio module create` wrote
   it and take `schema`, `layout`, `generated_manifest` and `validate` from the
   template;

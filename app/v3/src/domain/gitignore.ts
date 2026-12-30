@@ -7,8 +7,7 @@
  * (gitignore(5)) and from Git's own answers, asked as a black box: Git was
  * run on probe trees and its answers compared. No Git source code was read
  * or copied. `tests/gitignore.test.ts` compares it with Git on fixed and
- * generated rules and trees, on Linux and Windows; where the documentation
- * is silent, the comments below say what Git was seen to do.
+ * generated rules and trees; where the documentation is silent, the comments below say what Git was seen to do.
  *
  * Paths are relative to the checkout's root, use `/`, and are compared as
  * UTF-8 bytes and case-sensitively, as Git does on Linux.
